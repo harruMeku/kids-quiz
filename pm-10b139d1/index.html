@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>1・2年生 練習メニュー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: グラウンドで片手で見るコーチのメモ。短く、迷わない
+   IDEA: 作戦ボードに貼る練習カード。上の帯で「試合の時間がどれだけあるか」が一目で分かる
+   PICTURE: 60分の帯（試合=緑、ボール遊び=黄、話す=白）と、メニューごとの小さなコート図
+   COLOUR and TYPE: 芝の緑、ラインの白、ビブスの黄。M PLUS Rounded 1c
+   LAYOUT: タブで3回分を切りかえ、カードを時刻順に縦に並べる */
+:root{--bg:#f3f6f1;--ink:#14281b;--sub:#4f6656;--pitch:#2f8f4e;--pitch2:#3aa35c;--card:#fff;--rule:#d5e2d8;--gold:#ffc928;--gold-ink:#3a2a00;--talk:#e9efe9;--red:#c8432a}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#f3f6f1,#0d1d13);--ink:light-dark(#14281b,#e7f2ea);--sub:light-dark(#4f6656,#a7c0ae);--pitch:light-dark(#2f8f4e,#1f6a39);--pitch2:light-dark(#3aa35c,#2c8a4a);--card:light-dark(#fff,#152d1d);--rule:light-dark(#d5e2d8,#2a4733);--talk:light-dark(#e9efe9,#24382a);--red:light-dark(#c8432a,#ff8a6a)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:980px;margin:0 auto}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,5vw,44px);font-weight:800}
+h2{font-size:clamp(22px,3.4vw,30px);font-weight:800}
+h3{font-size:19px;font-weight:800}
+.hero{background:var(--pitch);color:#fff;background-image:repeating-linear-gradient(90deg,transparent 0 70px,rgba(255,255,255,.06) 70px 140px)}
+.hero p{margin:8px 0 0;color:#e2f4e6;max-width:62ch}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.tabs a{flex:1 1 180px;text-decoration:none;color:#fff;border:2px solid rgba(255,255,255,.6);border-radius:14px;padding:10px 14px;min-height:48px}
+.tabs a b{display:block;font-size:18px}.tabs a span{font-size:13px;opacity:.9}
+.tabs a.on{background:#fff;color:var(--pitch);border-color:#fff}
+.timeline{display:flex;height:44px;border-radius:12px;overflow:hidden;margin-top:18px;border:2px solid rgba(255,255,255,.7)}
+.timeline div{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;padding:0 4px}
+.t-game{background:#1d6b38;color:#fff}.t-ball{background:var(--gold);color:var(--gold-ink)}.t-talk{background:#fff;color:#14281b}.t-rest{background:#9fb8a6;color:#14281b}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px;border:1px solid rgba(255,255,255,.7)}
+.goal{background:rgba(0,0,0,.18);border-radius:14px;padding:12px 16px;margin-top:16px}
+.goal b{color:var(--gold)}
+.cards{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:16px}
+.card.talk{background:var(--talk);grid-template-columns:minmax(0,1fr)}
+.head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.tm{font-size:22px;font-weight:800;color:var(--pitch);white-space:nowrap}
+.kind{font-size:12px;font-weight:800;border-radius:99px;padding:1px 10px}
+.k-game{background:#1d6b38;color:#fff}.k-ball{background:var(--gold);color:var(--gold-ink)}.k-talk{background:#fff;color:#14281b;border:1px solid var(--rule)}.k-rest{background:#9fb8a6;color:#14281b}
+.card ul{margin:4px 0 0;padding-left:1.2em}.card li{margin:3px 0}
+.say{margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--talk);font-size:15px}
+.card.talk .say{background:var(--card)}
+.say b{color:var(--pitch)}
+.arr{font-size:14px;color:var(--sub);margin-top:6px}
+.fig svg{width:100%;height:auto;display:block}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.ok,.ng{border-radius:14px;padding:12px 16px;font-weight:800}
+.ok{background:#e3f4e8;color:#14532d}.ng{background:#fde8e2;color:#7a2412}
+.ok ul,.ng ul{margin:4px 0 0;padding-left:1.2em;font-weight:500}
+.note{font-size:14px;color:var(--sub)}
+.view{display:none}.view.on{display:block}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.tips div{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:12px 14px;font-size:15px}
+.tips b{display:block;font-size:16px;margin-bottom:2px}
+@media(max-width:640px){.card{grid-template-columns:minmax(0,1fr)}.fig{max-width:240px}.rules,.tips{grid-template-columns:minmax(0,1fr)}.timeline div{font-size:11px}}
+</style>
+</head>
+<body>
+<section class="band hero">
+<div class="wrap">
+<h1>1・2年生 練習メニュー</h1>
+<p>9:15〜11:30の2時間15分。池上さんの「試合→練習→試合」を、休憩をはさんで2回まわす形です。半分以上はゲームにして、基礎だけの時間は1回15分以内。長い練習なので、集中が切れてきたら予定を削ってゲームにしてください。</p>
+<nav class="tabs" id="tabs">
+<a href="#g1-1" data-v="g1-1"><b>1年生 1回目</b><span>大会まで2回の1回目：ゴールへ向かう</span></a>
+<a href="#g1-2" data-v="g1-2"><b>1年生 2回目</b><span>大会の直前：本番のリハーサル</span></a>
+<a href="#g2" data-v="g2"><b>2年生</b><span>体の使い方（当たり・ボールを守る）</span></a>
+</nav>
+<div class="timeline" id="tl"></div>
+<div class="legend"><span><i style="background:#1d6b38"></i>ゲーム</span><span><i style="background:#ffc928"></i>ボール遊び・練習</span><span><i style="background:#fff"></i>話す</span><span><i style="background:#9fb8a6"></i>休憩</span></div>
+<div class="goal" id="goal"></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<div class="view" id="v-g1-1"></div>
+<div class="view" id="v-g1-2"></div>
+<div class="view" id="v-g2"></div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2>どの回にも共通</h2>
+<div class="tips">
+<div><b>並ばせない</b>1人1個ボール。待ち時間が出たらコートを半分に割って2試合にする</div>
+<div><b>答えを言わない</b>「いまどこ見てた？」「どうしたら取られない？」と聞いて、子どもの答えはまずOK</div>
+<div><b>夢中なら続ける</b>盛り上がっているメニューは時間をのばし、次のメニューを削っていい</div>
+</div>
+<p class="note">メニューの番号は『池上正の子どもが伸びるサッカーの練習』のもの。時刻は目安です。</p>
+</div>
+</section>
+
+<script>
+{
+// fig: 小さなコート図（160x110）。g=ゴール位置, a=攻撃(緑), d=守備(黄), b=ボール, c=コーチ
+const F={
+four:'<rect x="4" y="4" width="152" height="102" rx="6" fill="#3aa35c"/><rect x="2" y="16" width="5" height="22" fill="#fff"/><rect x="2" y="72" width="5" height="22" fill="#fff"/><rect x="153" y="16" width="5" height="22" fill="#fff"/><rect x="153" y="72" width="5" height="22" fill="#fff"/>'+[[40,35],[45,70],[62,52]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="#14281b"/>`).join('')+[[100,40],[110,72],[95,58]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="#ffc928"/>`).join('')+'<circle cx="74" cy="55" r="4" fill="#fff" stroke="#14281b"/>',
+race:'<rect x="4" y="4" width="152" height="102" rx="6" fill="#3aa35c"/><path d="M24 12V98" stroke="#fff" stroke-width="3"/><text x="27" y="102" font-size="9" fill="#fff">スタート・ゴール</text><polygon points="118,47 112,63 124,63" fill="#ff8a3d" stroke="#fff"/><path d="M38 38Q100 30 124 42Q134 55 120 66Q100 74 38 74" stroke="#14281b" stroke-width="2" fill="none" stroke-dasharray="4 3"/><path d="M38 72Q100 80 124 68Q134 55 120 44Q100 36 38 36" stroke="#ffc928" stroke-width="2" fill="none" stroke-dasharray="4 3"/><circle cx="18" cy="38" r="7" fill="#14281b"/><circle cx="31" cy="38" r="4" fill="#fff" stroke="#14281b"/><circle cx="18" cy="72" r="7" fill="#ffc928"/><circle cx="31" cy="72" r="4" fill="#fff" stroke="#14281b"/>',
+chase:'<rect x="4" y="4" width="152" height="102" rx="6" fill="#3aa35c"/><rect x="150" y="38" width="7" height="34" fill="#fff"/><circle cx="40" cy="55" r="7" fill="#14281b"/><circle cx="50" cy="55" r="4" fill="#fff" stroke="#14281b"/><circle cx="18" cy="40" r="7" fill="#ffc928"/><path d="M58 55H140" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 4"/><path d="M26 42Q45 30 60 46" stroke="#ffc928" stroke-width="2.5" fill="none" stroke-dasharray="4 4"/>',
+tail:'<rect x="4" y="4" width="152" height="102" rx="6" fill="#3aa35c"/>'+[[30,30],[70,25],[115,35],[40,78],[90,70],[130,80],[65,52]].map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="${i%2?'#ffc928':'#14281b'}"/><circle cx="${p[0]+9}" cy="${p[1]+5}" r="3.5" fill="#fff" stroke="#14281b"/><rect x="${p[0]-9}" y="${p[1]+2}" width="4" height="9" fill="#e85d3a"/>`).join(''),
+shoot:'<rect x="4" y="4" width="152" height="102" rx="6" fill="#3aa35c"/><rect x="150" y="34" width="7" height="42" fill="#fff"/><circle cx="138" cy="55" r="7" fill="#ffc928"/>'+[[40,30],[40,55],[40,80]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="#14281b"/><circle cx="${p[0]+10}" cy="${p[1]}" r="3.5" fill="#fff" stroke="#14281b"/>`).join('')+'<path d="M54 55H128" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 4"/>',
+keep:'<rect x="4" y="4" width="152" height="102" rx="6" fill="#3aa35c"/><circle cx="80" cy="55" r="34" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="72" cy="55" r="9" fill="#14281b"/><circle cx="62" cy="55" r="4.5" fill="#fff" stroke="#14281b"/><circle cx="88" cy="52" r="9" fill="#ffc928"/>',
+messy:'<rect x="4" y="4" width="152" height="102" rx="6" fill="#3aa35c"/>'+[[4,20],[4,80],[153,20],[153,80],[76,4],[76,103]].map(p=>p[1]===4||p[1]===103?`<rect x="${p[0]-12}" y="${p[1]-2}" width="24" height="5" fill="#fff"/>`:`<rect x="${p[0]-2}" y="${p[1]-12}" width="5" height="24" fill="#fff"/>`).join('')+[[40,40,'#14281b'],[50,46,'#ffc928'],[110,35,'#14281b'],[118,42,'#ffc928'],[70,78,'#14281b'],[80,72,'#ffc928']].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6.5" fill="${p[2]}"/>`).join(''),
+match:'<rect x="4" y="4" width="152" height="102" rx="6" fill="#3aa35c"/><path d="M80 4V106" stroke="#fff" stroke-width="2"/><circle cx="80" cy="55" r="14" fill="none" stroke="#fff" stroke-width="2"/><rect x="0" y="38" width="7" height="34" fill="#fff"/><rect x="153" y="38" width="7" height="34" fill="#fff"/>'+[[30,35],[30,75],[55,55],[14,55]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6.5" fill="#14281b"/>`).join('')+[[110,35],[110,75],[100,55],[146,55]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6.5" fill="#ffc928"/>`).join('')
+};
+const P={
+'g1-1':{goal:'<b>ねらい</b>　ボールを持ったら、まずゴールの方を向く。取られたらすぐ取り返しに行く。大会で「点を取りにいくチーム」になる',
+items:[
+['0','10','talk','あつまる・きょうのやくそく',['出欠・水筒・トイレを確認','「12月20日は大会！ 今日は点をとる練習をたくさんするよ」','やくそくは1つだけ：「ボールを持ったら、ゴールを見る」'],'',null,''],
+['10','10','ball','しっぽとりドリブル',['全員1人1個ボール＋ズボンにしっぽ（ビブスやタオル）','ドリブルしながら人のしっぽを取る。取られても1回休みだけで、すぐ戻ってくる','30秒×5本。コーチも入って取られ役になる'],'tail','<b>聞く：</b>「しっぽを取られないとき、ボールはどこにあった？」','慣れたら「両手でしっぽを持ってたら取れない」はナシ、などルールを子どもに足させる'],
+['20','20','game','4ゴールゲーム 3対3（64）',['ゴールは左右に2つずつ。どっちのゴールに入れてもいい','空いている方のゴールを見つけると点が取れる','キーパーなし。5分×3本、間に給水。1本ごとにチームを替える'],'four','<b>聞く：</b>「どっちのゴールが空いてた？」','人数が足りなければコーチが入って弱いほうに付く'],
+['40','10','ball','おいかけっこシュート（49 実戦ドリブルシュート）',['スタートはゴールから12mくらい（大人の大股で15歩）。ゴール前5mにマーカーを置き、そこを越えたらいつ打ってもいい','子どもがボールにさわったら、2〜3m後ろにいるコーチが追いかけ始める','追いつかれる前にシュート。外へ逃げずにゴールへまっすぐ','1人3〜4本。コーチは本気で取らず、足音と声で「追われている感じ」を作る'],'chase','<b>声：</b>外へ逃げそうな子には「がんばれ！」だけ','すぐ追いつかれてシュートまで行けない子はスタートを10mに、楽にゴールまで行ける子は15mに。できる子にはコーチが横から追う、など少し難しくする'],
+['50','20','game','しあい①（大会と同じ人数・同じコート）',['大会と同じ人数・同じ時間で試合。止めずに、とにかくやる','取られた子がすぐ取り返しに行ったら「ナイス！」と大きく言う','ハーフタイムは「点を取るにはどうする？」を子どもだけで30秒相談'],'match','<b>見ておく：</b>キックオフ・キックイン・ゴールキックで迷った場面を覚えておき、②で教える','差がつくときはチームを入れかえる'],
+['70','10','rest','休憩',['水・トイレ。座って休む','コーチはこの間に、しあい①で迷った決まり（キックイン・ゴールキックなど）を1つだけ選んでおく'],'',null,''],
+['80','5','ball','みんなでリフティング（チーム合計）',['1人1個ボール。自分でレベルを選ぶ：①ワンバウンド ②手で落として1回けってキャッチ ③2回けってキャッチ ④連続','1分間で何回できたかを数え、全員の回数を足して「チームの記録」にする（ワンバウンドもキャッチ付きも1回）','1分×2本。2本目は1本目のチーム記録をこえるのが目標'],'','<b>声：</b>個人の回数は比べない。「○○ちゃんの5回でチーム記録がのびた！」と足し算でほめる','チーム記録はコーチがメモしておき、2回目と大会後の練習で使う'],
+['85','10','ball','ドリブル競争（12）',['2人がスタートラインに横に並ぶ（1人1個ボール）。8〜10m先、2人のちょうど真ん中にコーンを1本だけ置く','「よーい、どん」でドリブル → コーンを1周 → スタートラインまで戻って、足の裏でボールを止めたら勝ち','コーンは1本を2人で回るので、右回りか左回りか、相手より先に内側を回るかの「かけひき」になる。回る向きは自由','並ばせないよう、ペアを全部いっせいにスタート（コーンはペアの数だけ）。1本ごとに相手を替えて5〜6本'],'race','<b>聞く：</b>「どっち回りだと先に戻れた？」','2本目から勝ち負けのルール（例：コーンにさわったらやり直し）を子どもに決めさせる。慣れたら、戻らずにコーンの先のゴールへシュートで勝負'],
+['95','25','game','しあい②（決まりを覚える）',['大会と同じ形式。キックオフ・キックイン・ゴールキックの場面が来たら止めて、その場でやり方を見せる','止めるのは1回30秒以内。教えたらすぐ再開','後半は止めずにやって、覚えたかを見る'],'match','<b>ハーフタイム：</b>「しあい①と何が変わった？」','交代の練習もここで（ベンチから入る・出る）'],
+['120','10','game','1・2年合同 4ゴール（できる日だけ）',['1・2年を交ぜたチームで4ゴールゲーム。2年生はお兄さん・お姉さん役','2年生は1タッチまでなど、2年生にだけハンデをつける','2年生と別のコートなら、1年生だけで好きなゲームを1つ'],'four','<b>見る：</b>1年生が2年生の動きをまねしていたらほめる',''],
+['130','5','talk','ふり返り',['1人ひと言「きょう ゴールを見られた？」','次回は「大会の練習」をすると予告して終わる'],'',null,'']]},
+'g1-2':{goal:'<b>ねらい</b>　大会の1日を練習で一度やっておく。試合の決まり（キックオフ・キックイン・交代）や、試合と試合の間の過ごし方で迷わない。目標は子どもが決める',
+items:[
+['0','10','talk','あつまる・大会のはなし',['出欠・水筒・トイレを確認','「次の日曜日は大会！ きょうは本番のリハーサルをするよ」','チームの目標を子どもに決めさせる（例：みんな1回シュートする、取られたらすぐ取り返す）'],'',null,'コーチは目標に口を出さない。決まった言葉を最後まで使う'],
+['10','10','ball','ナンバーコール（50）',['2チームに分かれて番号をつける。コーチがボールを出して番号を呼ぶ','呼ばれた子がとび出して対戦。途中で「2番と4番！」と人数を増やす','全員に必ず出番が回るように呼ぶ'],'match','<b>聞く：</b>「仲間が来たとき、どうしたら点が取れた？」','盛り上がったらここをのばして、次のシュートゲームを短くしていい'],
+['20','5','ball','みんなでリフティング（チーム合計）',['前回と同じやり方。自分でレベルを選んで1分間、全員の回数を足してチームの記録に','前回のチーム記録を先に言ってから始める','1分×2本'],'','<b>声：</b>前回の記録をこえたら全員でハイタッチ。「おうちでもやってみてね」で次の週につなぐ',''],
+['25','10','ball','シュートゲーム（21）',['コーチ（または子ども）がキーパー。ドリブルしてきてシュート','どこを狙ってもいい。トーキック（つま先）もOK','入っても外れても次の子と交代。どんどん回す'],'shoot','<b>声：</b>「打ったね！」とシュートを打ったこと自体をほめる','距離は子どもが決める'],
+['35','15','game','4ゴールゲーム 3対3（64）',['1回目と同じ遊び。「空いてるゴール」を見つける','5分×3本、毎回チームを替える'],'four','<b>聞く：</b>「前より点が取れた？」',''],
+['50','10','rest','休憩',['水・トイレ','大会の第1試合の前のつもりで、ビブスを着て待つ'],'',null,''],
+['60','20','game','大会リハーサル 第1試合',['大会と同じ流れで：整列・あいさつ→円陣→キックオフ→ハーフタイム→あいさつ','ハーフタイムは子どもだけの作戦タイム。コーチは口を出さない','ベンチの子は交代のしかたも練習'],'match','<b>試合中の声：</b>「ゴール見て！」「取り返せ！」の2つだけに絞る',''],
+['80','10','rest','試合の合間（休み方の練習）',['大会の試合と試合の間のつもりで：水を飲む・座る・次の相手を見る','「さっきの試合で、目標はできた？」と1人ずつ聞く'],'',null,'当日は何試合もあるので、休み方も練習のうち'],
+['90','20','game','大会リハーサル 第2試合',['相手チームを入れかえる。2年生が同じ時間にいれば、2年生（ハンデ付き）と対戦するのもいい','第1試合と同じ流れで、あいさつまでやる'],'match','<b>ハーフタイム：</b>子どもだけで作戦タイム',''],
+['110','15','game','ごほうびゲーム',['子どもがやりたいゲームを選ぶ（しっぽとり・4ゴール・ナンバーコールなど）','笑って終わる'],'four','',''],
+['125','10','talk','大会のやくそく',['自分たちで決めた目標をもう一度みんなで言う','当日の持ち物と集合時間は保護者に'],'',null,'']]},
+'g2':{goal:'<b>ねらい</b>　試合で感じた「体で負けた」悔しさを、練習で取り返す。肩・背中でボールを守る、相手とボールの間に体を入れる。けんかにしない約束を先に決める',
+rules:true,
+items:[
+['0','10','talk','この前の試合のはなし',['「3回負けて、2回勝って、最後に大きく負けた。何がくやしかった？」と聞いて、全員に言わせる','「強いチームは何が違った？」→「体が強い」「ぶつかられた」が出たら、今日のテーマにする','当たりのやくそく（上の表）をここで決める'],'',null,'答えはコーチが言わない。出なければ「あの子、ボール取られなかったよね。なんでだろう？」'],
+['10','10','ball','ボールキープ鬼',['全員1人1個ボールでコートの中をドリブル。コーチ2人（慣れたら子ども2人）が鬼','鬼にボールを外へ蹴り出されたら、コートの外でリフティング5回して戻る','鬼が来たら体を入れて守る'],'tail','<b>聞く：</b>「鬼が来たとき、ボールと鬼の間に何があった？」','鬼を増やすほど難しくなる'],
+['20','15','ball','おしくらボール（1対1キープ）',['2人1組、背の近い子どうし。円の中で1人がボールを持ち、もう1人が取りにいく','ボールを持つ子は、相手とボールの間に体を入れて背中・肩で守る。10秒守れたら勝ち','10秒ごとに役を交代、2回ごとにペアを替える'],'keep','<b>聞く：</b>「取られなかったとき、ボールはどっちの足にあった？」','守れる子には円を小さくする。女の子はコーチと組んでもいい'],
+['35','15','game','ぐちゃぐちゃ1対1（39）',['全員が同じコートに入り、ペアごとに1対1。ゴールはコートのまわりに6つ、どこに入れてもいい','肩で当たって奪うのはOK。奪ったらそのまま攻撃','1本1分、長くやらない。毎回ペアを替える'],'messy','<b>ほめる：</b>きれいに肩を入れて奪った子をその場で名前を呼んでほめる','手で押した・引っぱったら相手ボール。コーチが笛ではなく声で止める'],
+['50','20','game','しあい① 4対4',['4対4（人数で調整）。まずは普通のルールで','体でボールを守って取られなかったら、コーチが「キープ！」と言う'],'match','<b>聞く：</b>「この前の大きく負けた試合と、何が変わった？」','熱くなってきたら一度止めて、当たりのやくそくを確認してから再開'],
+['70','15','rest','休憩',['水・トイレ。座って休む'],'',null,''],
+['85','15','game','2対1ゲーム（45）',['攻め2人・守り1人。守りの1人は2つのゴールのどちらに入れてもいい','攻める2人は、体で守りながら味方を見て、パスかドリブルかを選ぶ','1本ごとに役を回す'],'chase','<b>聞く：</b>「体で守っている間に、仲間はどこにいた？」','子どもの考えはどれも正解。うまくいかなくても止めない'],
+['100','25','game','しあい② 4対4（特別ルール）',['奪われてから5秒以内に取り返してシュートしたら2点','途中で作戦タイム（子どもだけ1分）','最後の5分は普通のルールに戻して、体の使い方が出るかを見る'],'match','<b>見る：</b>①より「キープ！」と言えた回数が増えたか','1年生と同じ時間なら、ハンデ付きで1年生のリハーサル相手になるのもいい'],
+['125','10','talk','ふり返り',['「きょう、体で守れた場面あった？」1人ひと言','次の試合で何をやりたいか、1つだけ決める'],'',null,'']]}
+};
+const RULES='<h3 style="margin-top:6px">当たりのやくそく（はじめに子どもと決める）</h3><div class="rules"><div class="ok">OK<ul><li>肩と肩でぶつかる</li><li>相手とボールの間に体を入れる</li><li>背中・おしりでボールを守る</li></ul></div><div class="ng">ダメ（相手ボール）<ul><li>手で押す・服を引っぱる</li><li>後ろからぶつかる</li><li>足をける</li></ul></div></div><p class="note">ペアは背の近い子どうしで。当たりが苦手な子・女の子は、最初はコーチと組んで「強くぶつかっても大丈夫」を体で知ってもらう。</p>';
+const K={game:['k-game','ゲーム','t-game'],ball:['k-ball','ボール遊び','t-ball'],talk:['k-talk','話す','t-talk'],rest:['k-rest','休憩','t-rest']};
+const clock=m=>{const t=9*60+15+(+m);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+function card(it){
+  const [st,len,k,name,ul,fig,say,arr]=it;
+  return `<article class="card${k==='talk'||k==='rest'?' talk':''}"><div><div class="head"><span class="tm">${clock(st)}</span><h3>${name}</h3><span class="kind ${K[k][0]}">${K[k][1]}・${len}分</span></div><ul>${ul.map(x=>`<li>${x}</li>`).join('')}</ul>${say?`<div class="say">${say}</div>`:''}${arr?`<div class="arr">アレンジ：${arr}</div>`:''}</div>${fig&&F[fig]?`<div class="fig"><svg viewBox="0 0 160 110" role="img" aria-label="${name}の図">${F[fig]}</svg></div>`:''}</article>`;
+}
+for(const id in P){
+  const p=P[id];
+  document.getElementById('v-'+id).innerHTML=(p.rules?RULES+'<div style="height:16px"></div>':'')+'<div class="cards">'+p.items.map(card).join('')+'</div>';
+}
+function show(){
+  let v=(location.hash||'#g1-1').slice(1);if(!P[v])v='g1-1';
+  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+  const p=P[v];
+  document.getElementById('tl').innerHTML=p.items.map(it=>`<div class="${K[it[2]][2]}" style="flex:${it[1]}" title="${it[3]}">${+it[1]>=8?it[1]+'分':''}</div>`).join('');
+  const g=p.items.filter(it=>it[2]==='game').reduce((s,it)=>s+(+it[1]),0);
+  document.getElementById('goal').innerHTML=p.goal+`<br><span style="font-size:14px">ゲーム ${g}分／135分（9:15〜11:30）</span>`;
+}
+window.addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
