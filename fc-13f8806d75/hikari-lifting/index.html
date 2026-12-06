@@ -10,7 +10,7 @@
 <style>
 /* VOICE: あたたかく、元気に。ひかり用はひらがな大きめ、パパ用は落ち着いた説明
    IDEA: 朝のグラウンドに置いた「100かいへの かいだん」。一段のぼるごとにシールが貼られる
-   PICTURE: 9段の階段（1→100）。いまの段にボール、100の段に旗
+   PICTURE: 11段の階段（1→100）。いまの段にボール、100の段に旗
    COLOUR and TYPE: 芝の緑が主、白いライン、シールの黄色が差し色。M PLUS Rounded 1c
    LAYOUT: 上に階段ときょうの記録、下にグラフ、いちばん下にパパ用メニュー */
 :root{--bg:#f4f8f1;--ink:#163020;--sub:#4d6655;--pitch:#2f8f4e;--pitch2:#3aa35c;--line:#fff;--card:#fff;--rule:#d6e4d9;--gold:#ffc928;--gold-ink:#3a2a00;--coral:#d9532b}
@@ -29,7 +29,7 @@ h1{font-size:clamp(32px,6vw,50px);font-weight:800}
 h2{font-size:clamp(24px,3.6vw,32px);font-weight:800;margin-bottom:14px}
 .hero{background:var(--pitch);color:#fff;background-image:repeating-linear-gradient(90deg,transparent 0 80px,rgba(255,255,255,.06) 80px 160px)}
 .hero p{margin:6px 0 0;color:#e4f5e8}
-.stairs{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;align-items:end;height:clamp(230px,34vw,330px);margin-top:22px;border-bottom:4px solid var(--line);padding-bottom:0}
+.stairs{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px;align-items:end;height:clamp(230px,34vw,330px);margin-top:22px;border-bottom:4px solid var(--line);padding-bottom:0}
 .step{position:relative;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.55);border-bottom:0;border-radius:10px 10px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:6px}
 .step b{font-size:clamp(15px,2.6vw,24px);font-weight:800;line-height:1}
 .step small{font-size:13px;opacity:.9}
@@ -84,6 +84,13 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .road{width:100%;border-collapse:collapse}
 .road td{padding:8px 6px;border-bottom:1px solid var(--rule)}
 .road td:last-child{text-align:right;font-weight:800;white-space:nowrap}
+.road th{text-align:left;font-size:14px;color:var(--sub);padding:4px 6px;border-bottom:2px solid var(--rule)}
+.phase td{vertical-align:top}
+#levels td:first-child{white-space:nowrap;font-weight:800}
+@media(max-width:700px){#levels td:last-child{white-space:normal;font-size:14px}}
+.phase td:first-child,.phase td:nth-child(2):not(:last-child){white-space:nowrap;font-weight:800}
+.phase td:last-child{text-align:left;font-weight:400;white-space:normal}
+.say{display:inline-block;background:var(--gold);color:var(--gold-ink);font-weight:800;border-radius:99px;padding:0 10px;margin:2px 4px 2px 0;font-size:15px}
 @media(max-width:700px){.now,.grid2{grid-template-columns:minmax(0,1fr)}.stairs{gap:3px}.step small{display:none}.step .ball{width:30px;height:30px;top:-36px}.step .flag{width:26px;height:38px;top:-42px}}
 </style>
 </head>
@@ -145,18 +152,20 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 
 <div class="grid2">
 <div class="card">
-<h3>リフティングの段階（いまの段の「ひとつ上」だけ練習）</h3>
+<h3>リフティングの段階（12段）</h3>
 <table class="road" id="levels"></table>
+<p class="note">「10本中○本」は、毎朝の「きょうの段」10本×2セットのうち、よいほうのセットで数える。段5からは、まぐれの1回で上げると翌朝から成功ゼロが続くので「別の日にもう1回出た」で上げる。<br>12/6（1日目）は段3まで進んだ。ノーバウンド最高2回、2回けってキャッチの成功は26本中3本。</p>
 </div>
 <div class="card">
-<h3>3月までの目安</h3>
+<h3>3月までの目安（パパの物差し）</h3>
 <table class="road">
+<tr><th>時期</th><th style="text-align:right">しっかり〜チャレンジ</th></tr>
 <tr><td>12月末</td><td>5回</td></tr>
-<tr><td>1月末</td><td>20回</td></tr>
-<tr><td>2月末</td><td>50回</td></tr>
-<tr><td>3月（1年生のうち）</td><td>100回</td></tr>
+<tr><td>1月末（節目）</td><td>10〜20回</td></tr>
+<tr><td>2月末</td><td>30〜50回</td></tr>
+<tr><td>3月（1年生のうち）</td><td>50〜100回</td></tr>
 </table>
-<p class="note">伸びは一直線ではなく、10回の壁を越えると急に伸びることが多い。目安より遅れても段が上がっていれば順調。</p>
+<p class="note">ひかりに見せる目標は100回のまま。幅は12/6の動画から見た技術の状態と練習時間からの見立てで、統計の裏づけはない。<br>節目は1月末。連続10回が別の日に2回出ていれば、3月の100回を狙える位置。届いていなければ3月の目安を50回に置き直し、100回は2年生の春〜夏に持ち越す。<br>20回を超えると1本が30秒以上かかり、10分で挑戦できる本数が減るので、2月は1月より伸びがゆっくりになる前提。</p>
 <h3 style="margin-top:16px">吉田監督の話（12/5）</h3>
 <ul>
 <li>監督のお子さんは1年生のとき、夏休みの1か月、毎朝の練習で0から100回にした</li>
@@ -167,17 +176,57 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 </div>
 
 <div class="card" style="margin-top:18px">
-<h3>コツ</h3>
+<h3>毎朝のリフティング10分の型（どのフェーズも同じ）</h3>
+<table class="road phase">
+<tr><td>0:00〜2:00</td><td>おさらい：いまの段の「ひとつ下」を10本。成功から始める</td></tr>
+<tr><td>2:00〜7:00</td><td>きょうの段：10本×2セット。パパが成功の数を声に出して数える。セットの間に「わざカード」5本。段の上げ下げはここの数字だけで決める（アプリには入れない）</td></tr>
+<tr><td>7:00〜10:00</td><td>じこベストチャレンジ：キャッチなしで何回続くかを5本。最後の1本が失敗なら、1回けってキャッチを1本決めて終わる。<b>アプリに入れるのは、ここで出たノーバウンド連続の最高回数（足・もも可、キャッチしたらそこまで）だけ</b></td></tr>
+</table>
+<p class="note">わざカード（段の上げ下げとは関係ない「おまけ」。1日1種類・5本）：もも1回キャッチ（ももを地面と平行に、ひざ先ではなくももの真ん中）／足→もも→キャッチ（12/6にもうできている組み合わせ）／左足1回キャッチ。</p>
+<p class="note">置き場所：壁・フェンス・植え込みの1〜2m手前で、壁に向かって立つ。壁がなければパパがひかりの正面2mに立ち、転がったボールを足で返す。12/6はボールを取りに行く時間が全体の4〜5割あった。前をふさぐだけで蹴れる本数が増える。</p>
+</div>
+
+<div class="card" style="margin-top:18px">
+<h3>3月までの進め方（6フェーズ）</h3>
+<p class="note" style="margin-top:0">合言葉は1フェーズに3つまで（7歳に同時に4つ以上は入らない）。</p>
+<table class="road phase">
+<tr><th>期間</th><th>ねらい</th><th>合言葉と中身</th></tr>
+<tr><td>12/7〜12/20</td><td>段2→段4</td><td><span class="say">おへそから ぽとん</span><span class="say">ひざより下で チョン</span><span class="say">かおより上に いかせない</span><br>1週目のおさらいはワンバウンドリフティング2回、2週目からは段2を10本。きょうの段は段2→段3。わざカードは「もも1回キャッチ」。目安：段4に入っている、じこベスト3〜5回</td></tr>
+<tr><td>12/21〜1/3</td><td>段4→段5</td><td><span class="say">おなじ たかさ</span><span class="say">ボールの ましたに はいる</span><span class="say">いち、に、さん</span><br>おさらいは段3。きょうの段は段4→クリアしたら「5回めざし」10本×2（何回で落ちたかをパパが言う）。わざカードは「足→もも→キャッチ」。年末年始に休んだ日は埋め合わせしない。目安：連続5回が1回出ている</td></tr>
+<tr><td>1/4〜1/24</td><td>段5→段7</td><td><span class="say">ちいさく ポンポン</span><span class="say">おちついて</span><span class="say">ひだりも ともだち</span><br>おさらいは3回けってキャッチ5本＋左足1回キャッチ5本。きょうの段は回数めざし8本×2。セットの間に「ひくく10秒」（ひざより低く何回でも、数えない）。目安：連続10回が別の日に2回</td></tr>
+<tr><td>1/25〜2/14</td><td>段7→段9</td><td><span class="say">リズム</span><span class="say">ずれたら ももで なおす</span><span class="say">つかれたら キャッチして いい</span><br>おさらいは連続5回を2本。回数めざし6本×2（1本が長くなるので本数を減らす）。セットの間に右→左→右の3回キャッチ5本。じこベストは3本。目安：連続20回が出ている</td></tr>
+<tr><td>2/15〜3/7</td><td>段9→段10</td><td><span class="say">30こえたら しんこきゅう</span><span class="say">かずは パパが かぞえる</span><span class="say">おちても もう1かい</span><br>おさらいは連続10回を1本（4号の条件を満たしたら4号で2回キャッチ5本も）。回数めざし5本、1本ごとに30秒休む。じこベスト3本。目安：連続30回が別の日に2回、50回が1回</td></tr>
+<tr><td>3/8〜3/31</td><td>段10→段12</td><td><span class="say">50は とおりみち</span><span class="say">いつもの たかさ</span><span class="say">おわったら だきしめる</span><br>おさらいは連続10回を1本。100回チャレンジを最大4本（1本1分半〜2分）。最後の1分は1回けってキャッチを決めて終わる。100回が出た朝は残りを全部ゲームにしてよい</td></tr>
+</table>
+</div>
+
+<div class="grid2">
+<div class="card">
+<h3>伸び悩んだときの戻し方</h3>
 <ul>
-<li>リフティングは3号で始める。4号の重さに足首が負けているうちは、正しい当て方（足首を固めて足の甲の真ん中）が身につかないため。空気は少し抜くと跳ねすぎず楽になる</li>
-<li>パス・1対1・シュートなど曜日のゲームは4号でやって、チームのボールの重さにも慣れておく</li>
-<li>3号で連続20回できたら、週に1回は4号でも記録をとる。4号で10回を越えたら、リフティングも4号に切りかえる</li>
-<li>当てるのは足の甲。足首を固めて、つま先は少しだけ上げる</li>
-<li>高さはひざから腰くらい。高く上げるほど難しくなる</li>
-<li>最初は利き足だけでいい。左右交互は10回を越えてから</li>
-<li>リフティングは10分で切り上げる。「もっとやりたい」で終わると翌朝も起きられる</li>
-<li>最後に「きょう よかったこと」をひかりが一言いう。記録の数より、続いた日数を一緒に喜ぶ</li>
+<li>きょうの段の成功が2日続けて10本中3本以下（段5からは、2日続けて目標の半分に届かない）→ 翌朝から「きょうの段」を1つ下に。1つ下で条件をもう一度出したら戻る</li>
+<li>じこベストが7日間（練習した日で数えて）更新なし → 3日間は回数を追わない。5分を「段2 ひくく」20本とわざカード2種類にして、4日目に元の段へ</li>
+<li>顔がくもる・ボールを強く蹴る・「もうやだ」が出た → その場でワンバウンドか1回キャッチに変え、成功1本で10分を終えて残りはゲームへ。理由は帰り道に聞く</li>
+<li>1回目が頭より上に上がる日が続く → きょうの段の前に段2を5本だけ足す（降格ではなく準備運動）</li>
+<li>3日以上あいた（かぜ・旅行・雨）→ 再開初日は1つ下の段から。その日のうちに元へ戻ってよい</li>
+<li>リフティングが成功ゼロで終わった朝は、ゲームの最初の1分を「ワンバウンドリフティング競争（パパとどっちが長く続くか）」にして、成功を1つ作ってからゲームに入る</li>
 </ul>
+<p class="note">段を下げるときは「もどる」と言わず「きょうは キャッチのひ」のように言う。アプリの数字は下がっても消さない。</p>
+</div>
+<div class="card">
+<h3>コツ（12/6の動画から）</h3>
+<ul>
+<li>ボールは<b>ひじを曲げて、おへその前から</b>落とす。12/6は腕を伸ばして胸〜肩の高さで、体から遠くに落としていた。遠いと脚を伸ばして迎えに行くことになり、1回目が真上に上がらない</li>
+<li>当てるのはひざより下で、足の甲。脚を伸ばしきらない。足首を固めて、つま先は少しだけ上げる。12/6は脚が水平になるほど高い位置で、つま先側に当てることが多かった</li>
+<li>高さはおへそ〜胸まで。12/6は頭の上まで上がる回とおなかで止まる回があった。高く上がると落ちてくるのも速く、2回目が難しくなる</li>
+<li>2回目が続かないのは、2回目の蹴り方のせいではなく、1回目が体の真上に上がっていないから。まず1回目の高さと向きをそろえる</li>
+<li>ももは禁止しない。回数にも入れる。ももを地面と平行にすると真上に上がる。ひざ先に当たると前へ飛ぶ</li>
+<li>12/6は蹴った足が全部右だった（左は2回出して2回とも空振り）。12月は右だけでいい。左足は1月からわざカードで始める</li>
+<li>リフティングは3号で、曜日のゲームは4号で。4号を混ぜ始めるのは「3号で連続20回が別の日に2回」かつ「4号で2回けってキャッチが10本中6本」のとき。最初はおさらい2分だけ4号にする。4号で蹴ったあと足首や甲を気にしたら、その週は3号だけに戻す。3月の100回は3号でいい。完全に4号へ切りかえるのは100回（少なくとも50回）のあと</li>
+<li>10分はタイマーで切って延長しない。「もっとやりたい」で終わると翌朝も起きられる</li>
+<li>最後に「きょう よかったこと」をひかりが一言いう。記録の数より、続いた日数を一緒に喜ぶ。自己ベストが出た日は、段が上がらなくてもその場で大きく喜ぶ</li>
+</ul>
+</div>
 </div>
 </div>
 </section>
@@ -185,24 +234,26 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 <script>
 {
 const KEY='hikari-lifting-100-v1';
-const STEPS=[1,2,5,10,20,30,50,75,100];
-const LABEL=['ノーバウンド1かい','2かい','5かい','10かい','20かい','30かい','50かい','75かい','100かい'];
+const STEPS=[1,2,3,5,10,15,20,30,50,75,100];
 const LEVELS=[
-['1','ワンバウンドで続ける','できる'],
-['2','手で落として1回けってキャッチ','1回'],
-['3','2回けってキャッチ','2回'],
-['4','連続5回（キャッチなし）','5回'],
-['5','連続10回','10回'],
-['6','連続20回・30回','20〜30回'],
-['7','連続50回','50回'],
-['8','連続75回','75回'],
-['9','連続100回','100回']];
+['1','ワンバウンドで続ける','クリア済み'],
+['2','1回けってキャッチ「ひくく・その場で」（おへそ〜胸の高さまで。足を1歩も動かさずにキャッチ）','10本中8本'],
+['3','2回けってキャッチ（2歩以内でキャッチ）','10本中6本×2日'],
+['4','3回けってキャッチ','10本中5本×2日'],
+['5','連続5回（キャッチなし）','別の日に2回'],
+['6','連続10回','別の日に2回'],
+['7','連続15回','別の日に2回'],
+['8','連続20回','別の日に2回'],
+['9','連続30回','別の日に2回'],
+['10','連続50回','別の日に2回'],
+['11','連続75回','1回でOK'],
+['12','連続100回','ゴール！']];
 const MENU=[
 ['6:00','おきる・着替え（10分）','起きてすぐは動けないので、ゆっくり着替えて水を一杯。前の晩にウェア・ボール（3号と4号）・水筒を玄関にそろえておくと、10分で出られる'],
 ['6:10','自転車で練習場へ（5分）','こぐ間に体が温まる。寒い日は手袋とネックウォーマー'],
 ['6:15','からだを起こす（4分）','その場スキップ・ケンケン左右10回・片足立ち10秒×左右・足首まわし。寒い朝のけが予防と、リフティングに要る「片足で立つ力」づくり'],
 ['6:19','ボールタッチ（5分）','足うらでボールの上をトントン（左右交互30回）→ インサイドで左右にコロコロ → 足うらで引いてインサイドで出す。暗くても明るい場所ならできる'],
-['6:24','段階リフティング（10分）','下の「段階」で、いまの段のひとつ上だけをくり返す。キャッチ付きでOK。最後に「きろくチャレンジ」3回で、いちばんよかった回を上で記録'],
+['6:24','段階リフティング（10分）','下の「10分の型」どおり：おさらい2分（ひとつ下の段10本）→ きょうの段5分（10本×2セット）→ じこベストチャレンジ3分（5本）。じこベストの最高回数を上で記録。いまのフェーズの合言葉は下の「進め方」の表'],
 ['6:34','曜日のゲーム（13分）','下の表から今日のゲーム。このころ明るくなってくる'],
 ['6:47','おしまい（5分）','整理体操をしながら「きょう よかったこと」をひかりが一言、パパも一言'],
 ['6:52','自転車で帰る（5分）','6:57に家に着く。シールが増えたら朝ごはんのときに一緒に見る']];
@@ -226,12 +277,12 @@ const best=()=>Object.values(data).reduce((m,v)=>Math.max(m,v),0);
 function drawStairs(){
   const b=best();
   let cur=-1;STEPS.forEach((s,i)=>{if(b>=s)cur=i});
-  const H=[22,28,34,41,49,58,68,80,92];
+  const H=[20,25,30,36,42,49,56,64,73,82,92];
   $('stairs').innerHTML=STEPS.map((s,i)=>{
     const done=b>=s;
     return `<div class="step${done?' done':''}" style="height:${H[i]}%">
       ${i===cur?'<svg class="ball" aria-hidden="true"><use href="#ball"/></svg>':''}
-      ${i===8?'<svg class="flag" aria-hidden="true"><use href="#flag"/></svg>':''}
+      ${i===STEPS.length-1?'<svg class="flag" aria-hidden="true"><use href="#flag"/></svg>':''}
       <b>${s}</b><small>かい</small>
       ${done?'<svg class="stk" aria-label="シール"><use href="#star"/></svg>':''}
     </div>`}).join('');
