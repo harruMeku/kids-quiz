@@ -10,7 +10,7 @@
 <style>
 /* VOICE: あたたかく、元気に。ひかり用はひらがな大きめ、パパ用は落ち着いた説明
    IDEA: 朝のグラウンドに置いた「100かいへの かいだん」。一段のぼるごとにシールが貼られる
-   PICTURE: 20段の階段（1→100。5〜10は1ずつ、10からは約2割ずつ）。いまの段にボール、100の段に旗
+   PICTURE: 24段の階段（1→100。5〜10は1ずつ、10〜30は約2割ずつ、30〜60は5ずつ）。いまの段にボール、100の段に旗
    COLOUR and TYPE: 芝の緑が主、白いライン、シールの黄色が差し色。M PLUS Rounded 1c
    LAYOUT: 上に階段ときょうの記録、下にグラフ、いちばん下にパパ用メニュー */
 :root{--bg:#f4f8f1;--ink:#163020;--sub:#4d6655;--pitch:#2f8f4e;--pitch2:#3aa35c;--line:#fff;--card:#fff;--rule:#d6e4d9;--gold:#ffc928;--gold-ink:#3a2a00;--coral:#d9532b}
@@ -29,9 +29,9 @@ h1{font-size:clamp(32px,6vw,50px);font-weight:800}
 h2{font-size:clamp(24px,3.6vw,32px);font-weight:800;margin-bottom:14px}
 .hero{background:var(--pitch);color:#fff;background-image:repeating-linear-gradient(90deg,transparent 0 80px,rgba(255,255,255,.06) 80px 160px)}
 .hero p{margin:6px 0 0;color:#e4f5e8}
-.stairs{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;align-items:end;height:clamp(230px,34vw,330px);margin-top:22px;border-bottom:4px solid var(--line);padding-bottom:0}
+.stairs{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;align-items:end;height:clamp(230px,34vw,330px);margin-top:22px;border-bottom:4px solid var(--line);padding-bottom:0}
 .step{position:relative;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.55);border-bottom:0;border-radius:10px 10px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:6px}
-.step b{font-size:clamp(12px,2.1vw,22px);font-weight:800;line-height:1}
+.step b{font-size:clamp(11px,1.8vw,20px);font-weight:800;line-height:1}
 .step small{font-size:12px;opacity:.9}
 .step.done{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
 .step .stk{margin-top:6px;width:clamp(14px,3.2vw,32px);height:clamp(14px,3.2vw,32px)}
@@ -92,7 +92,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .phase td:last-child{text-align:left;font-weight:400;white-space:normal}
 .say{display:inline-block;background:var(--gold);color:var(--gold-ink);font-weight:800;border-radius:99px;padding:0 10px;margin:2px 4px 2px 0;font-size:15px}
 @media(max-width:900px){.step small{display:none}}
-@media(max-width:700px){.now,.grid2{grid-template-columns:minmax(0,1fr)}.stairs{gap:2px}.step{border-radius:5px 5px 0 0;border-width:1px}.step b{font-size:clamp(9px,2.5vw,15px)}.step small{display:none}.step .ball{width:30px;height:30px;top:-36px}.step .flag{width:26px;height:38px;top:-42px}}
+@media(max-width:700px){.now,.grid2{grid-template-columns:minmax(0,1fr)}.stairs{gap:1px}.step{border-radius:4px 4px 0 0;border-width:1px;padding-top:4px}.step b{font-size:clamp(8px,2.2vw,13px);letter-spacing:-.04em}.step small{display:none}.step .ball{width:30px;height:30px;top:-36px}.step .flag{width:26px;height:38px;top:-42px}}
 </style>
 </head>
 <body>
@@ -235,7 +235,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 <script>
 {
 const KEY='hikari-lifting-100-v1';
-const STEPS=[1,2,3,5,6,7,8,9,10,12,14,17,20,25,30,40,50,60,75,100];
+const STEPS=[1,2,3,5,6,7,8,9,10,12,14,17,20,25,30,35,40,45,50,55,60,70,85,100];
 const LEVELS=[
 ['1','ワンバウンドで続ける','クリア済み'],
 ['2','1回けってキャッチ「ひくく・その場で」（おへそ〜胸の高さまで。足を1歩も動かさずにキャッチ）','10本中8本'],
