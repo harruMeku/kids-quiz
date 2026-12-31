@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>冬休みの宿題チェック</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+<style>
+/* 古いSafariでも動くように light-dark() や ?. は使わない */
+:root{color-scheme:light dark;--bg:#fff;--ink:#14262b;--sea:#0e5a6b;--rule:#b9cdd2;--red:#c93a22;--soft:#e2f0f2;--link:#0e5a6b}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1d22;--ink:#e9f1f2;--sea:#0a4351;--rule:#34525a;--red:#ff8a70;--soft:#12303a;--link:#8fd3e0}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI",sans-serif}
+header,main,footer{padding:28px max(5vw,16px)}
+header>*,main>*,footer>*{max-width:860px;margin-left:auto;margin-right:auto}
+header{background:var(--sea);color:#fff}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.2;font-weight:900;margin-top:0;margin-bottom:12px}
+#count{font-size:18px;font-weight:700;margin-top:0;margin-bottom:8px}
+progress{display:block;width:100%;height:14px;accent-color:#ffb09e}
+.only{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer}
+h2{font-size:22px;line-height:1.35;font-weight:900;margin:32px 0 8px}
+h2 span{font-size:15px;color:var(--red);margin-left:10px;white-space:nowrap}
+ul{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--rule)}
+li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;border-top:1px solid var(--rule);padding:10px 0}
+li label{flex:1 1 320px;display:grid;grid-template-columns:26px 3.2em 1fr;gap:12px;align-items:start;min-height:44px;cursor:pointer}
+input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--red)}
+.sub{font-weight:700}
+.t{font-weight:700;display:block}
+.n{display:block;font-size:14px}
+li.done label{opacity:.55}
+li.done .t{text-decoration:line-through}
+a.m{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:6px;background:var(--soft);color:var(--link);font-weight:700;font-size:15px}
+#none{font-weight:700}
+footer{background:var(--soft)}
+footer h2{margin-top:0}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border:0;border-radius:6px;background:var(--sea);color:#fff;cursor:pointer}
+#url{display:block;width:100%;height:auto;margin-top:12px;padding:10px;font:14px/1.4 monospace;border:1px solid var(--rule)}
+#url[hidden],[hidden]{display:none}
+a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:480px){a.m{margin-left:38px}}
+</style>
+</head>
+<body>
+<header>
+<h1>冬休みの宿題チェック</h1>
+<p id="count" aria-live="polite"></p>
+<progress id="bar" max="1" value="0" aria-label="宿題の進み"></progress>
+</header>
+<main>
+<label class="only"><input type="checkbox" id="only">残っているものだけ見る</label>
+<div id="list"></div>
+<p id="none" hidden>残っている宿題はありません。</p>
+</main>
+<footer>
+<h2>別の端末でも同じ進みを見る</h2>
+<p>チェックは、つけた端末に保存されます。下のボタンでコピーしたリンクを別の端末で開くと、チェックがそちらにも入ります。</p>
+<button type="button" id="share">今の進みのリンクをコピー</button>
+<p id="msg" aria-live="polite"></p>
+<input id="url" readonly hidden aria-label="今の進みのリンク">
+</footer>
+<script>
+(function(){
+// 課題を足すときは末尾のidを新しくする（idを変えると、つけたチェックが消える）
+// [id, 教科, 課題, 補足, 任意, 資料名, 資料URL]
+var G=[
+ {h:'1月7日（木）まで',d:'2027-01-07',t:[
+  ['g1','地理','オセアニア州のパンフレット作成','Classroomに22:00までに提出'],
+  ['g2','地理','振り返りシート「オセアニア州」','Classroomに22:00までに提出'],
+  ['k1','家庭','魚を用いた料理','Classroomに提出。休み明け最初の授業で発表。遅れた場合の最終受付は1月12日（火）']]},
+ {h:'1月8日（金）始業式の日',d:'2027-01-08',t:[
+  ['j3','国語','書き初め','楷書「誠実な心」か行書「遠山白雪」。朝、先生に直接提出',1],
+  ['j4','国語','マイ解説プリント','朝、先生に直接提出',1],
+  ['m1','数学','冬休みの宿題冊子','学活で集める。1月12日（火）にテスト'],
+  ['e1','英語','スペリングテスト練習（プリント）','学活で集める。3学期に100問テスト'],
+  ['e2','英語','英文日記（プリント）','学活で集める'],
+  ['e3','英語','推し紹介スライド作成（タブレット）','英語科のクラスルームに提出'],
+  ['h1','歴史','単語調べ（冊子）','',0,'単語の説明','https://harrumeku.github.io/kids-quiz/rekishi-tango/'],
+  ['g3','地理','「“東京”博士になろう」（プリント）','学活で集める',0,'東京博士の答え','https://harrumeku.github.io/kids-quiz/tk-68c7616ecc/'],
+  ['g4','地理','地理ワーク はじめ〜P31','学活で集める'],
+  ['r1','理科','プリント1枚','学活で集める'],
+  ['r2','理科','ワーク P62〜75','ワークノートにやって丸付け。学活で集める'],
+  ['r3','理科','自分でつくる宿題','ワークノートにできるものをやる。理科のクラスルームを必ず見る'],
+  ['o1','音楽','リズムプリント「リズム実技テスト」','読み方を書き、リズム唱と手拍子演奏をする。学活で集める']]},
+ {h:'冬休み明け最初の国語の授業',t:[
+  ['j1','国語','マイ一首まとめ','1月8日に国語があれば、その日に提出']]},
+ {h:'1月13日（水）',d:'2027-01-13',t:[
+  ['j2','国語','漢字コンテスト練習（書き2枚・読み1枚）','5時間目にテスト。プリントは帰りの会で回収']]},
+ {h:'1月中',d:'2027-01-31',t:[
+  ['h2','歴史','ワークシートNo.31の残り','ファイルを回収',0,'琉球王国とアイヌ民族','https://harrumeku.github.io/ryukyu-ainu/']]},
+ {h:'提出日の指定なし',t:[
+  ['h3','歴史','単元評価シートNo.5','できるところまで'],
+  ['m2','数学','リピート（授業でやったところまで）','休み明けの提出はなし']]}
+];
+var KEY='fuyu-shukudai-2026',S={},$=function(i){return document.getElementById(i)};
+var ids={};G.forEach(function(g){g.t.forEach(function(t){ids[t[0]]=1})});
+// S[id]=[済み0/1, 変更した時刻(秒)]。別の端末と合わせるときは新しいほうを残す
+function merge(o){for(var k in o){var v=o[k];if(ids[k]&&Array.isArray(v)&&isFinite(v[1])&&(!S[k]||v[1]>S[k][1]))S[k]=[v[0]?1:0,+v[1]]}}
+function load(){try{merge(JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$('msg').textContent='この端末ではチェックを保存できません。プライベートブラウズを切って開き直してください。'}}
+function fromLink(){
+ var m=location.hash.match(/^#s=([\w.\-]+)$/);if(!m)return;
+ var o={};m[1].split('.').forEach(function(p){var a=p.split('-');if(a.length===3)o[a[0]]=[+a[1],parseInt(a[2],36)]});
+ merge(o);save();history.replaceState(null,'',location.pathname);
+ $('msg').textContent='リンクの進みを、この端末に入れました。';
+}
+function el(n,c,x){var e=document.createElement(n);if(c)e.className=c;if(x)e.textContent=x;return e}
+function left(d){
+ var n=new Date(),a=d.split('-'),k=Math.round((new Date(a[0],a[1]-1,a[2])-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
+ return k>0?'あと'+k+'日':k===0?'今日':'期限を過ぎました';
+}
+function draw(){
+ var L=$('list'),only=$('only').checked,all=0,ok=0,opt=0,optOk=0,shown=0;L.textContent='';
+ G.forEach(function(g){
+  var ul=el('ul'),rest=0;
+  g.t.forEach(function(t){
+   var d=!!(S[t[0]]&&S[t[0]][0]);
+   if(t[4]){opt++;if(d)optOk++}else{all++;if(d)ok++;else rest++}
+   if(only&&d)return;
+   shown++;
+   var li=el('li',d?'done':''),lb=el('label'),c=el('input'),b=el('span');
+   c.type='checkbox';c.checked=d;c.id='c-'+t[0];
+   c.onchange=function(){S[t[0]]=[c.checked?1:0,Math.floor(Date.now()/1000)];save();draw();var f=$('c-'+t[0]);if(f)f.focus()};
+   b.appendChild(el('span','t',t[2]+(t[4]?'（任意）':'')));if(t[3])b.appendChild(el('span','n',t[3]));
+   lb.appendChild(c);lb.appendChild(el('span','sub',t[1]));lb.appendChild(b);li.appendChild(lb);
+   if(t[6]){var a=el('a','m','資料：'+t[5]);a.href=t[6];a.target='_blank';a.rel='noopener';li.appendChild(a)}
+   ul.appendChild(li);
+  });
+  if(!ul.children.length)return;
+  var h=el('h2','',g.h);if(g.d&&rest)h.appendChild(el('span','',left(g.d)));
+  L.appendChild(h);L.appendChild(ul);
+ });
+ $('none').hidden=shown>0;
+ $('count').textContent=all+'個のうち'+ok+'個できた（残り'+(all-ok)+'個）。ほかに任意が'+opt+'個、'+optOk+'個できた';
+ $('bar').max=all;$('bar').value=ok;
+}
+$('only').onchange=draw;
+$('share').onclick=function(){
+ var u=location.origin+location.pathname+'#s='+Object.keys(S).map(function(k){return k+'-'+S[k][0]+'-'+S[k][1].toString(36)}).join('.');
+ if(!Object.keys(S).length){$('msg').textContent='まだチェックがありません。';return}
+ function manual(){$('url').hidden=false;$('url').value=u;$('url').select();$('msg').textContent='下のリンクを選んでコピーしてください。'}
+ if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){$('msg').textContent='コピーしました。LINEやメールで送れます。'},manual);else manual();
+};
+window.addEventListener('storage',function(){load();draw()});
+window.addEventListener('hashchange',function(){fromLink();draw()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)draw()});
+load();fromLink();draw();
+})();
+</script>
+</body>
+</html>
