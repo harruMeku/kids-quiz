@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>中世の歴史 単語調べ</title>
+<meta name="claude:search" content="中学歴史「ユーラシアの動きと武士の政治の展開」（教科書P76〜89）の単語調べまとめ。54語の説明を2行の枠に収まる長さで単元別に並べ、書き終えた単語にチェックを付けられる。青緑の帯に年表、白地に罫線の一覧。歴史用語集、冬休み課題のまとめノート。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1d22);--ink:light-dark(#14262b,#e9f1f2);--sea:light-dark(#0e5a6b,#0a4351);--rule:light-dark(#b9cdd2,#34525a);--red:light-dark(#c93a22,#ff8a70);--soft:light-dark(#e2f0f2,#12303a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New","Yu Gothic UI","Hiragino Sans",sans-serif;overflow-x:clip}
+header,main,footer{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+header{background:var(--sea);color:#fff}
+header>*,main>*,footer>*{max-width:1080px;margin-inline:auto}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.1;font-weight:900;margin-block:0 12px}
+header p{margin-block:0 28px;max-width:1080px}
+ol{list-style:none;padding:0;margin-block:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 14px}
+ol li{border-top:4px solid #ffb09e;padding-top:8px;line-height:1.45;font-size:15px}
+ol b{display:block;font-size:26px;font-weight:900;line-height:1.2}
+nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+nav a{flex:none;color:var(--ink);background:var(--soft);padding:10px 14px;border-radius:6px;text-decoration:none;font-weight:700;font-size:15px}
+#count{font-weight:700;margin-block:18px 0}
+h2{font-size:26px;line-height:1.3;font-weight:900;margin:44px 0 2px}
+h2+p{margin:0 0 12px;font-size:15px}
+.row{display:grid;grid-template-columns:190px minmax(0,1fr) 92px;gap:18px;align-items:center;border-top:1px solid var(--rule);padding:12px 0}
+.row:last-child{border-bottom:1px solid var(--rule)}
+.row h3{margin:0;font-size:18px;line-height:1.4}
+.row p{margin:0;line-height:34px;font-size:17px;background:repeating-linear-gradient(transparent 0 33px,var(--rule) 33px 34px);max-width:40em}
+label{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;cursor:pointer}
+input{width:22px;height:22px;accent-color:var(--red);flex:none}
+a:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.done h3,.done p{opacity:.55}
+.note{color:var(--red);font-weight:700}
+footer{background:var(--soft);font-size:15px}
+footer p{margin-block:0 6px}
+@media(max-width:640px){ol{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.row>div{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<header>
+<h1>中世の歴史 単語調べ</h1>
+<p>教科書P76〜89の単語を、プリントの2行の枠に書ける長さでまとめました。</p>
+<ol>
+<li><b>1206年</b>モンゴル帝国ができる</li>
+<li><b>1274年</b>文永の役</li>
+<li><b>1281年</b>弘安の役</li>
+<li><b>1297年</b>徳政令が出される</li>
+<li><b>1333年</b>鎌倉幕府がほろびる</li>
+<li><b>1338年</b>足利尊氏が征夷大将軍になる</li>
+<li><b>1392年</b>南北朝が統一される</li>
+<li><b>1429年</b>琉球王国ができる</li>
+</ol>
+</header>
+<main>
+<nav id="nav" aria-label="単元"></nav>
+<p id="count" aria-live="polite"></p>
+<div id="list"></div>
+</main>
+<footer>
+<p>教科書とワークシートNo.26〜30・No.32をもとにまとめています。</p>
+<p>「書いた」のチェックは、この端末のブラウザーにだけ保存されます。</p>
+</footer>
+<script>
+{
+const S=[
+["eurasia","中世のユーラシア大陸","教科書P76〜77・ワークシートNo.26",[
+["キリスト教","中世ヨーロッパの人々の生活に大きく影響した宗教。正教会とカトリック教会に分かれた。"],
+["カトリック教会","西ヨーロッパに広まったキリスト教の教会。ローマ教皇が頂点に立ち、大きな力を持った。"],
+["ローマ教皇","カトリック教会の頂点に立つ人。諸国の王を従わせることもあり、十字軍を呼びかけた。"],
+["正教会","ビザンツ帝国（東ローマ帝国）と結び付いたキリスト教の教会。"],
+["イスラーム世界","7世紀にアラビア半島から広がった、イスラームの国々。数学や医学などの学問が発展した。"],
+["エルサレム","キリスト教・イスラーム・ユダヤ教の聖地。11世紀にイスラームの国家が占領した。"],
+["十字軍","エルサレムを取りもどすため、教皇の呼びかけで西ヨーロッパの王や貴族が送った軍。奪回は失敗。"]]],
+["mongol","モンゴル帝国とユーラシア世界","教科書P78〜79・ワークシートNo.27",[
+["モンゴル帝国","13世紀初めにチンギス・ハンが建てた国。ユーラシア大陸の東西にまたがる大帝国になった。"],
+["チンギス・ハン","モンゴル高原の遊牧民を統一してモンゴル帝国を建て、初代のハン（皇帝）になった人物。"],
+["フビライ・ハン","モンゴル帝国の第5代皇帝。国名を元とし、宋をほろぼした。日本にも2度攻めてきた。"],
+["元","フビライ・ハンがモンゴルから中国にかけて建てた国。都は大都（今の北京）。"],
+["高麗","936年に朝鮮半島を統一した国。元に従えられ、14世紀末に李成桂にほろぼされた。"],
+["オスマン帝国","今のトルコに成立したイスラームの国。15世紀にビザンツ帝国を征服した。"],
+["ムスリム商人","イスラーム教徒の商人。インド洋で活やくし、アジアの産物をヨーロッパに運んだ。"]]],
+["genko","モンゴルの襲来","教科書P80〜81・ワークシートNo.28",[
+["北条時宗","鎌倉幕府の8代執権。フビライの要求を無視し、2度の元軍の襲来に対応した。"],
+["文永の役","1274年、元軍が博多湾岸に上陸した戦い。集団戦法と火薬の武器で幕府軍を苦しめた。"],
+["弘安の役","1281年、元軍が再び攻めてきた戦い。石の防壁や御家人の活やく、暴風雨で引きあげた。"],
+["元寇","文永の役と弘安の役の、2度にわたる元軍の襲来。恩賞が少なく、御家人は苦しんだ。"],
+["徳政令","1297年、御家人の借金を取り消し、手放した土地を取り返させた幕府の命令。"],
+["後醍醐天皇","政治の実権を朝廷に取りもどそうと幕府をたおし、建武の新政を始めた天皇。"],
+["足利尊氏","鎌倉幕府の有力な御家人。幕府をほろぼすのに協力し、のちに室町幕府を開いた。"]]],
+["muromachi","南北朝の動乱と室町幕府","教科書P82〜83・ワークシートNo.29",[
+["建武の新政","後醍醐天皇が始めた天皇中心の政治。貴族を重視して武士の不満が高まり、2年ほどでたおれた。"],
+["南朝","京都からのがれた後醍醐天皇が、吉野（奈良県）に開いた朝廷。"],
+["北朝","足利尊氏が京都に新しく天皇を立ててできた朝廷。"],
+["南北朝時代","南朝と北朝が争い、全国で戦いが続いた約60年間。1392年に統一された。"],
+["室町幕府","1338年に征夷大将軍になった足利尊氏が、京都に開いた幕府。"],
+["室町時代","京都に、足利氏の将軍を中心とする幕府が置かれた時代。"],
+["守護大名","国内の武士を家来にまとめ、領地を広げて力を持つようになった守護。"],
+["足利義満","室町幕府の3代将軍。1392年に南北朝を統一し、明と日明貿易を始めた。"],
+["管領","室町幕府の将軍の補佐役。細川氏などの有力な守護大名が任命された。"],
+["土倉・酒屋","京都でお金の貸し付けなどをしていた業者。幕府は保護するかわりに税を取った。"]]],
+["eastasia","東アジアとの交流","教科書P84〜85・ワークシートNo.30",[
+["明","14世紀に漢民族が建てた中国の王朝。モンゴル民族を北に退け、周りの国に朝貢を求めた。"],
+["倭寇","船をおそい、大陸沿岸をあらして品物をうばった集団。日本人のほか朝鮮や中国の人もいた。"],
+["勘合","明が正式な貿易船にあたえた証明書。文字の左右を合わせて、倭寇と区別した。"],
+["日明貿易（勘合貿易）","足利義満が明に朝貢する形で始めた貿易。刀・銅・硫黄を輸出し、銅銭・生糸などを輸入した。"],
+["朝鮮国","14世紀末に李成桂が高麗をほろぼして建てた国。ハングルという文字を作った。"],
+["琉球王国","15世紀初めに中山の王の尚氏が沖縄島を統一して建てた国。都は首里。中継貿易で栄えた。"],
+["中継貿易","他国から仕入れた品物を別の国へ売る貿易。琉球王国が日本・明・東南アジアなどと行った。"],
+["アイヌ民族","蝦夷地（北海道）で狩りや漁、交易をして暮らした民族。15世紀に和人と衝突した。"]]],
+["sangyo","産業の発達と民衆の生活","教科書P88〜89・ワークシートNo.32。自由課題の枠に書く単語",[
+["馬借・車借","物資を運ぶ業者。馬借は馬の背に荷物をのせ、車借は牛や馬に荷車をひかせて運んだ。"],
+["問","運送業をかねた倉庫業者。港など、水上交通の要所を拠点にした。"],
+["座","商工業者が同業者ごとに作った団体。税を納めて保護を受け、営業を独占する権利を得た。"],
+["町衆","京都や博多、堺などの裕福な商工業者。「町」という共同体を作り、自治を行った。"],
+["惣","有力な農民を中心に作られた村の自治組織。村のおきてを定め、用水路や森林を管理した。"],
+["寄合","村の代表を中心に開かれた、惣の会議。村のおきてなどを決めた。"],
+["村掟","惣が定めた村のきまり。寄合を欠席した者や、森林の木を切った者に罰をあたえた。"],
+["二毛作","同じ田畑で1年に2種類の作物を作ること。秋に稲をかり、冬に麦を作った。"],
+["定期市","決まった日に開かれた市。室町時代は開かれる日数が増え、宋銭や明銭が使われた。"],
+["土一揆","団結した農民が土倉や酒屋などをおそい、借金の帳消しなどを求めた。15世紀に近畿を中心に広がった。"]]],
+["extra","自由課題に足せる単語","枠が余ったときに使う単語",[
+["ビザンツ帝国","4世紀末にローマ帝国が分かれてできた東ローマ帝国のこと。15世紀にほろぼされた。"],
+["悪党","鎌倉時代の終わりごろ、幕府や荘園領主に従わず、武力で年貢をうばった武士。"],
+["朝貢","周りの国の支配者が中国に使節を送り、皇帝に貢ぎ物を差し出すこと。"],
+["グスク","琉球の各地に築かれた、石組みの壁で囲まれた城。"],
+["コシャマインの戦い","15世紀半ば、アイヌの首長コシャマインが和人と戦った。館の多くを攻め落としたが敗れた。"]]],
+["sheet32","ワークシートNo.32の空欄","単語調べとは別の、ワークシートに書く文",[
+["力がない時代（奈良〜平安時代）","重い税や労役からのがれるため、土地を捨ててにげたり、戸籍をいつわったりした。","P88〜89にはのっていない内容です。奈良・平安時代のページで確かめてください。"],
+["力をもった時代（室町時代）","多くの村が結び付き、荘園領主や守護大名に年貢を減らす交渉をした。土一揆を起こし、借金の帳消しなどを求めた。"],
+["矢印のまとめ","団結を固めた農民は、荘園領主や守護大名にも抵抗するようになった。"],
+["学んだ内容のまとめ","座、町衆、惣。惣は村のおきてを定めて自治を行った。土一揆では、農民が団結して借金の帳消しなどを求めた。"]]]
+];
+const K="tango-done",$=i=>document.getElementById(i);
+let done={};try{done=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+$("nav").innerHTML=S.map(s=>`<a href="#${s[0]}">${s[1]}</a>`).join("");
+$("list").innerHTML=S.map(s=>`<section id="${s[0]}"><h2>${s[1]}</h2><p>${s[2]}</p><div>${s[3].map((w,i)=>`<div class="row"><h3>${w[0]}</h3><div><p>${w[1]}</p>${w[2]?`<span class="note">${w[2]}</span>`:""}</div><label><input type="checkbox" id="${s[0]}-${i}" aria-label="${w[0]}を書いた">書いた</label></div>`).join("")}</div></section>`).join("");
+const boxes=[...document.querySelectorAll("input")];
+const show=()=>{boxes.forEach(b=>b.closest(".row").classList.toggle("done",b.checked));$("count").textContent=`${boxes.length}項目のうち${boxes.filter(b=>b.checked).length}項目を書きました`};
+boxes.forEach(b=>{b.checked=!!done[b.id];b.addEventListener("change",()=>{done[b.id]=b.checked;try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}show()})});
+show();
+}
+</script>
+</body>
+</html>
