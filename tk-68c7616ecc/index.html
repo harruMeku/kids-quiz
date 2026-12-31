@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>東京博士の答え合わせ</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14161c);--ink:light-dark(#17191f,#eceef3);--sub:light-dark(#5a5f6b,#a9afbd);--line:light-dark(#d9dce3,#343946);--note:light-dark(#fff0b8,#453a10);--g:light-dark(#c4410c,#ff9a66);--h:light-dark(#5b3fa0,#bda6ff)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif}
+main{max-width:860px;margin:auto;padding:28px 16px 56px}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.2;margin:0 0 8px}
+h2{font-size:23px;margin:40px 0 4px}
+p{margin:8px 0}.sub{color:var(--sub);font-size:14px}
+.note{background:var(--note);padding:14px 16px;border-radius:8px;margin:20px 0}
+.note p{margin:4px 0}
+ol{list-style:none;margin:8px 0;padding:0}
+li{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:2px 8px;padding:12px 0;border-top:1px solid var(--line)}
+.n{font-size:20px;font-weight:700;line-height:1.5;font-variant-numeric:tabular-nums}
+.t{color:var(--sub);font-size:14px}.a{font-size:19px;font-weight:700;line-height:1.45}.w{font-size:14px}
+.geo .n,.geo .a{color:var(--g)}.his .n,.his .a{color:var(--h)}
+a{color:inherit}
+@media(min-width:700px){li{grid-template-columns:3em 15em minmax(0,1fr);align-items:baseline}.t{grid-column:2;grid-row:1}.a{grid-column:3}.w{grid-column:3}}
+@media(max-width:699px){.t,.a,.w{grid-column:2}.n{grid-row:1/4}}
+</style></head><body><main>
+<h1>「“東京”博士になろう」の答え</h1>
+<p class="sub">中学校の社会科・冬休みの課題（全42問）。先生が配った正解ではなく、資料集を見て調べた答えです。</p>
+<div class="note"><p><b>（34）は問題文の年が資料と合いません。</b></p>
+<p>資料では、1889年5月1日が東京市の成立、1898年10月1日が市庁舎の開庁です。「開庁」に合わせて⑤としましたが、「成立」を聞く問題なら③です。</p></div>
+<p class="sub">「p.」は資料集のページです。※は資料集で確認できず、一般知識で答えた問題です。</p>
+<h2>地理（1）〜（21）</h2>
+<p class="sub">資料：<a href="https://seishinsha.meclib.jp/library/books/csk_16/book/#target/page_no=2">地理の資料 東京都版</a></p>
+<ol class="geo" id="geo"></ol>
+<h2>歴史（22）〜（42）</h2>
+<p class="sub">資料：<a href="https://seishinsha.meclib.jp/library/books/rsk_13/book/#target/page_no=1">歴史の資料 東京都版</a></p>
+<ol class="his" id="his"></ol>
+</main>
+<script>{
+const G=[
+["割合が高い農産物","②野菜・⑤花き","p.2 野菜は東京51.6％・全国24.2％、花きは16.8％・3.7％"],
+["割合が低い農産物","①米・④畜産","p.2 畜産は東京8.2％・全国33.5％"],
+["江戸川区周辺が発祥の野菜","①小松菜","p.2"],
+["ムロで育てる特産品","⑤うど","p.2"],
+["2018年に開かれた市場","③豊洲","p.3"],
+["移転する前の市場","④築地","p.3"],
+["東京湾の魚を使った寿司","②江戸前寿司","p.3"],
+["東京湾の魚ではないもの","⑤マグロ","p.3 東京湾でとれるのはスズキ・カレイ・アナゴなど"],
+["東京の郷土料理ではないもの","①讃岐うどん","※香川県の料理"],
+["東京の郷土料理ではないもの","⑤サケの石狩鍋","※北海道の料理"],
+["東京特産のニワトリ","②東京うこっけい","p.3"],
+["品種改良された豚","①TOKYO X","p.3"],
+["割合が高い工業","②印刷・③情報通信機械","p.4"],
+["印刷工場が多くない地域","④練馬区","p.4"],
+["事業所が多くない地域","③千代田区","p.4"],
+["東京が全国1位ではない産業","①自動車製造業","p.5 ほかの4つは東京が1位"],
+["東京港の主な輸入品ではないもの","⑤自動車部品","p.5 輸出品のほうに載っている"],
+["羽田発着で利用者が最多の路線","③新千歳（札幌）空港","p.6 906万人。2位は福岡の872万人"],
+["人口が1000万人を超えた時期","②1960年代","p.7 1960年は968万人、1970年は1141万人"],
+["多摩市の人口が中央区を上回った時期","③1980年頃","p.7 グラフの線が1980年の少し前で交わる"],
+["東京湾で行われている養殖","②ノリの養殖","p.8"]];
+const H=[
+["モースが発見した遺跡","②大森貝塚","p.2"],
+["国府があったとされる府中市の神社","①大國魂神社","p.3 プリントの表記は「大國霊神社」"],
+["入り江を埋め立ててできた公園","⑤日比谷公園","p.6 日比谷の入江を埋め立てた"],
+["大手町の首塚にまつられた人","③平将門","p.5"],
+["浜御殿の今","②浜離宮恩賜庭園","※"],
+["江戸三大祭ではないもの","④祇園祭","※京都の祭り"],
+["練馬区を通っていた上水","①千川上水","p.7 地図から判断"],
+["1657年の大火事","①明暦の大火","p.6"],
+["町火消を整えた町奉行","①大岡忠相","p.8"],
+["花火大会で知られる川","④隅田川","※"],
+["浮世絵師ではない人","⑤伊能忠敬","p.8 伊能忠敬は日本地図を作った人"],
+["日本で最初の鉄道","③新橋〜横浜","p.10"],
+["市庁舎の開庁日","⑤10月1日","p.10 ページの上の注意を参照"],
+["紀尾井町に屋敷がなかった大名","③加賀藩前田家","p.11 紀伊・尾張・井伊で「紀尾井町」"],
+["東京が焼け野原になった原因","②東京大空襲・⑤関東大震災","p.12〜13"],
+["練馬区が分かれる前の区","②板橋区","※1947年に分離独立"],
+["1964年の五輪に向けたものではない","③東京スカイツリー","p.15 2012年に開業"],
+["増上寺の敷地に建てられたもの","①東京タワー","※"],
+["台東区にある東京最古の寺","③浅草寺","※"],
+["古書店街が広がる地域","②神保町","※"],
+["将軍の家来が住み、のちに大学が集まった地域","④駿河台","※"]];
+const f=(d,s)=>d.map(([t,a,w],i)=>`<li><span class="n">${i+s}</span><span class="t">${t}</span><span class="a">${a}</span><span class="w">${w}</span></li>`).join('');
+geo.innerHTML=f(G,1);his.innerHTML=f(H,22);
+}</script></body></html>
